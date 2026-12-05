@@ -11,7 +11,7 @@ The retrieval layer behind good RAG systems. This project combines **keyword sea
 | `XGBoost LightGBM` (exact terms) | ✅ strong | ⚠️ can miss rare names |
 | `make an LLM answer from my own documents` (paraphrase) | ⚠️ no shared words | ✅ strong |
 
-Fusion gets the best of both, and the cross-encoder then sorts the short-list more precisely.
+Fusion keeps candidates from both retrievers, and the cross-encoder then sorts that short-list precisely.
 
 ## Pipeline
 
@@ -23,7 +23,16 @@ query ─┬─► BM25 top-20 ──────┐
 
 ## Benchmark
 
-`python evaluate.py` scores four methods on `data/queries.json` (18 labelled queries over a 30-document ML knowledge base) and writes `results.md`. The latest numbers are in the summary of each GitHub Actions run.
+`python evaluate.py` scores four methods on `data/queries.json` (18 labelled queries over a 30-document ML knowledge base). Results from the latest GitHub Actions run:
+
+| Method | Recall@3 | MRR |
+|---|---|---|
+| BM25 (keyword) | 0.944 | 0.944 |
+| Dense (embeddings) | 0.889 | 0.866 |
+| Hybrid (RRF) | 0.917 | 0.931 |
+| **Hybrid + cross-encoder rerank** | **0.972** | **1.000** |
+
+**What the numbers show:** on this small, keyword-rich corpus, BM25 alone is already strong, and plain RRF fusion lands between the two retrievers instead of beating both. The cross-encoder re-ranker is what lifts quality to the top, putting a relevant document first for every query (MRR 1.0). On larger or more paraphrase-heavy data, dense retrieval typically matters more. That is why the benchmark exists: measure on your own data before choosing a setup.
 
 ## Run
 
