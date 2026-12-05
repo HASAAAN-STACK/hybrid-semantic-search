@@ -1,0 +1,20 @@
+[
+  {"q": "how do I stop my model from memorizing the training set", "relevant": ["d02", "d03"]},
+  {"q": "BM25 term frequency ranking", "relevant": ["d07"]},
+  {"q": "make an LLM answer from my own documents", "relevant": ["d06"]},
+  {"q": "fast approximate nearest neighbour search HNSW", "relevant": ["d09"]},
+  {"q": "second stage model that scores query and document together", "relevant": ["d10"]},
+  {"q": "harmonic mean of precision and recall", "relevant": ["d11"]},
+  {"q": "cheap way to fine-tune a large language model", "relevant": ["d19"]},
+  {"q": "find people and cars in real-time video", "relevant": ["d22"]},
+  {"q": "label every pixel in an image", "relevant": ["d23"]},
+  {"q": "LLM that uses tools and plans multiple steps", "relevant": ["d21"]},
+  {"q": "production inputs no longer look like training data", "relevant": ["d27"]},
+  {"q": "XGBoost LightGBM", "relevant": ["d14"]},
+  {"q": "reduce number of features while keeping variance", "relevant": ["d16"]},
+  {"q": "model makes up facts that are not true", "relevant": ["d30", "d06"]},
+  {"q": "reuse a pretrained network for a small dataset", "relevant": ["d18"]},
+  {"q": "choosing the number of clusters", "relevant": ["d15"]},
+  {"q": "CI/CD and experiment tracking for machine learning", "relevant": ["d26"]},
+  {"q": "attention mechanism in transformers", "relevant": ["d05"]}
+]
